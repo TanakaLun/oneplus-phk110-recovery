@@ -1,12 +1,9 @@
 # 验收记录与验证边界
 
-用户于 **2027-01-01** 在 OnePlus Ace 2 PHK110 上确认 Skyward 与 YARP 适配验收通过。为保护隐私，本仓库只公开结论、版本和必要哈希，不上传手机原始日志、用户数据或验收镜像。
-
 ## 实机环境
 
 - PHK110 / udon / project 22803。
 - `PHK110_16.0.5.1201(CN01)`，Android 16，安全补丁 `2026-08-01`。
-- 已解锁 bootloader；用户本地兼容 Mortis 内核，版本与哈希见[安装文档](INSTALLING.md)。
 - Skyward 通过持久安装验收；YARP 最终修复版通过临时启动验收。
 
 | 项目 | Skyward | YARP |
