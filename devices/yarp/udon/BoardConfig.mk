@@ -1,0 +1,84 @@
+# OnePlus Ace 2 PHK110 (udon), PHK110_16.0.5.1201(CN01).
+# User-accepted local port for TWRP-Test/twrp-16.0. See docs/TESTING.md.
+ALLOW_MISSING_DEPENDENCIES := true
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_ABI2 :=
+TARGET_CPU_VARIANT := generic
+TARGET_BOARD_PLATFORM := taro
+TARGET_BOOTLOADER_BOARD_NAME := taro
+TARGET_NO_BOOTLOADER := true
+QCOM_BOARD_PLATFORMS += taro
+
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_KERNEL_IMAGE_NAME := Image
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
+BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+BOARD_MKBOOTIMG_ARGS += --header_version 4 --pagesize 4096
+BOARD_RAMDISK_USE_LZ4 := true
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600
+BOARD_AVB_ENABLE := true
+BOARD_AVB_RECOVERY_ADD_HASH_FOOTER_ARGS += --rollback_index 1
+
+TARGET_COPY_OUT_VENDOR := vendor
+TARGET_COPY_OUT_ODM := odm
+TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
+TARGET_COPY_OUT_ODM_DLKM := odm_dlkm
+BOARD_USES_VENDOR_DLKMIMAGE := true
+BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_ODM_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_ODMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SUPER_PARTITION_SIZE := 15032385536
+BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
+BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 15021899776
+BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext product vendor vendor_dlkm odm odm_dlkm my_product my_engineering my_company my_carrier my_region my_heytap my_stock my_preload my_bigball my_manifest
+AB_OTA_UPDATER := true
+AB_OTA_PARTITIONS += boot recovery vendor_boot dtbo vbmeta vbmeta_system vbmeta_vendor system system_ext product vendor vendor_dlkm odm odm_dlkm
+
+BOARD_ROOT_EXTRA_FOLDERS := firmware persist my_manifest my_product
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
+BOARD_USES_METADATA_PARTITION := true
+TW_USE_FSCRYPT_POLICY := 2
+# Match installed firmware properties; do not spoof a future patch level.
+PLATFORM_SECURITY_PATCH := 2026-08-01
+VENDOR_SECURITY_PATCH := 2026-08-01
+BOOT_SECURITY_PATCH := 2026-08-01
+
+TARGET_USES_LOGD := true
+TWRP_INCLUDE_LOGCAT := true
+TW_INCLUDE_FASTBOOTD := true
+TW_INCLUDE_REPACKTOOLS := true
+TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_LIBRESETPROP := true
+TW_INCLUDE_ZSTD := true
+TW_USE_DMCTL := true
+TW_USE_TOOLBOX := true
+TARGET_USES_MKE2FS := true
+TW_THEME := portrait_hdpi
+TW_FRAMERATE := 60
+TW_EXTRA_LANGUAGES := true
+RECOVERY_SDCARD_ON_DATA := true
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TARGET_RECOVERY_QCOM_RTC_FIX := true
+TW_BRIGHTNESS_PATH := /sys/class/backlight/panel0-backlight/brightness
+TW_MAX_BRIGHTNESS := 3516
+TW_DEFAULT_BRIGHTNESS := 1000
+TW_INPUT_BLACKLIST := "hbtp_vm"
+TW_LOAD_VENDOR_MODULES := "simcardnum.ko buildvariant.ko smem.ko oplusboot.ko oplus_project.ko device_info.ko oplus_bsp_fw_update.ko oplus_bsp_tp_custom.ko oplus_bsp_tp_notify.ko panel_event_notifier.ko olc.ko synaptics_tcm2.ko"
+TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
+TW_LOAD_VENDOR_BOOT_MODULES := true
+TW_LOAD_PREBUILT_MODULES_AT_FIRST := true
+TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true

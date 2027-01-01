@@ -1,0 +1,137 @@
+diff --git a/prebuilt/Android.mk b/prebuilt/Android.mk
+index 42aa8f6..612840e 100644
+--- a/prebuilt/Android.mk
++++ b/prebuilt/Android.mk
+@@ -374,6 +374,9 @@ LOCAL_MODULE := relink_libraries
+ LOCAL_MODULE_TAGS := optional
+ LOCAL_MODULE_CLASS := EXECUTABLES
+ LOCAL_MODULE_PATH := $(TARGET_RECOVERY_ROOT_OUT)/
++# Required modules only impose build ordering. Refresh the ramdisk copy when
++# minui changes, including haptics fixes in incremental recoveryimage builds.
++LOCAL_ADDITIONAL_DEPENDENCIES += $(TARGET_OUT_SHARED_LIBRARIES)/libtwrpminui.so $(RELINK)
+ ifneq ($(TARGET_ARCH), arm64)
+     ifneq ($(TARGET_ARCH), x86_64)
+         LOCAL_POST_INSTALL_CMD += $(RELINK) $(TARGET_RECOVERY_ROOT_OUT)/system/lib $(RECOVERY_LIBRARY_SOURCE_FILES)
+diff --git a/twrpminui/force_feedback.cpp b/twrpminui/force_feedback.cpp
+index c8fb653..0fbefea 100644
+--- a/twrpminui/force_feedback.cpp
++++ b/twrpminui/force_feedback.cpp
+@@ -2,6 +2,10 @@
+ #include "force_feedback.h"
+ #include <algorithm>
+ #include <mutex>
++#include <chrono>
++#include <condition_variable>
++#include <thread>
++#include <cstdint>
+ #include <dirent.h>
+ #include <errno.h>
+ #include <fcntl.h>
+@@ -19,11 +23,69 @@ static int ff_haptics_fd = -1;
+ static int ff_haptics_effect_id = -1;
+ static int ff_haptics_effect_type = -1;
+ 
++static std::condition_variable ff_changed;
++static std::chrono::steady_clock::time_point ff_deadline;
++static uint64_t ff_generation = 0;
++
++// Called with ff_mutex held. Some Qualcomm drivers do not stop a constant
++// effect at replay.length: explicitly stop and erase the driver's slot.
++static bool stop_ff_effect() {
++    ++ff_generation;
++    ff_changed.notify_all();
++    if (ff_haptics_effect_id < 0) return true;
++    input_event stop = {};
++    stop.type = EV_FF;
++    stop.code = ff_haptics_effect_id;
++    stop.value = 0;
++    const bool stopped = write(ff_haptics_fd, &stop, sizeof(stop)) == sizeof(stop);
++    const bool erased = ioctl(ff_haptics_fd, EVIOCRMFF, ff_haptics_effect_id) == 0;
++    if (!stopped || !erased)
++        LOGE("Unable to stop/erase force-feedback effect %d\n", ff_haptics_effect_id);
++    ff_haptics_effect_id = -1;
++    return stopped && erased;
++}
++
+ static void reset_ff() {
++    stop_ff_effect();
+     if (ff_haptics_fd >= 0) close(ff_haptics_fd);
+     ff_haptics_fd = ff_haptics_effect_id = ff_haptics_effect_type = -1;
+ }
+ 
++class ForceFeedbackTimer {
++  public:
++    ForceFeedbackTimer() : worker_([this] {
++        std::unique_lock<std::mutex> lock(ff_mutex);
++        while (!shutdown_) {
++            ff_changed.wait(lock, [this] {
++                return shutdown_ || ff_haptics_effect_id >= 0;
++            });
++            if (shutdown_) break;
++            const auto generation = ff_generation;
++            const auto deadline = ff_deadline;
++            if (!ff_changed.wait_until(lock, deadline, [this, generation] {
++                    return shutdown_ || ff_generation != generation;
++                })) {
++                if (!stop_ff_effect()) reset_ff();
++            }
++        }
++    }) {}
++
++    ~ForceFeedbackTimer() {
++        {
++            std::lock_guard<std::mutex> lock(ff_mutex);
++            shutdown_ = true;
++            ff_changed.notify_all();
++        }
++        worker_.join();
++        std::lock_guard<std::mutex> lock(ff_mutex);
++        reset_ff();
++    }
++
++  private:
++    bool shutdown_ = false;
++    std::thread worker_;
++};
++
+ static bool has_ff_effect(int fd, int effect_type) {
+     constexpr size_t bits_per_word = sizeof(unsigned long) * 8;
+     unsigned long ff_bits[(FF_CNT + bits_per_word - 1) / bits_per_word] = {};
+@@ -81,21 +143,17 @@ static int open_ff_haptics() {
+ }
+ 
+ int play_force_feedback(int timeout_ms) {
+-    std::lock_guard<std::mutex> lock(ff_mutex);
+     if (timeout_ms <= 0) return -1;
++    static ForceFeedbackTimer timer;
++    std::lock_guard<std::mutex> lock(ff_mutex);
+     timeout_ms = std::min(timeout_ms, 10000);
+     int fd = open_ff_haptics();
+     if (fd < 0)
+         return -1;
+ 
+-    if (ff_haptics_effect_id >= 0) {
+-        if (ioctl(fd, EVIOCRMFF, ff_haptics_effect_id) < 0) {
+-            LOGE("Unable to remove force-feedback effect %d: %s\n",
+-                 ff_haptics_effect_id, strerror(errno));
+-            reset_ff();
+-            return -1;
+-        }
+-        ff_haptics_effect_id = -1;
++    if (!stop_ff_effect()) {
++        reset_ff();
++        return -1;
+     }
+ 
+     struct ff_effect effect = {};
+@@ -128,6 +186,10 @@ int play_force_feedback(int timeout_ms) {
+         return -1;
+     }
+ 
++    ff_deadline = std::chrono::steady_clock::now() +
++                  std::chrono::milliseconds(timeout_ms);
++    ++ff_generation;
++    ff_changed.notify_all();
+     return 0;
+ }
+ 

@@ -1,0 +1,27 @@
+OnePlus PHK110 recovery ports
+Maintainer: TanakaLun (Morizeth)
+
+New build/extraction/verification scripts, documentation and authored device
+configuration in this repository are provided under Apache-2.0 (LICENSE),
+unless a file retains another license notice.
+
+Skyward source patches are modifications of kirklin/skyward v0.7.0 and remain
+AGPL-3.0-or-later. See LICENSES/AGPL-3.0-or-later.txt and the upstream source.
+The device configuration and policy helper were developed for this port.
+
+TWRP-Test/YARP source patches retain the licenses of the files they modify.
+The recovery/minui changes are covered by the upstream GPL-3.0-or-later notice
+in LICENSES/TWRP-NOTICE.txt; the frameworks/native Binder change is Apache-2.0.
+See the pinned upstream projects for their complete notices.
+
+The init.recovery USB/platform scripts and recovery.fstab retain their Linux
+Foundation BSD-style redistribution notices inside the files. A public
+device-tree reference used during bring-up was:
+https://github.com/TWRP-Test/twrp_device_xiaomi_sm8850
+revision 8023035649595341e26f9b924928c0b0cd67fbd2.
+
+No OnePlus/OPlus/Qualcomm firmware, HAL binary, proprietary library, touch
+firmware, kernel module, kernel image or recovery image is distributed here.
+Local extraction does not grant redistribution rights to those components.
+This is an unofficial device port, not endorsed by OnePlus, OPlus, Team Win,
+TWRP-Test or the Skyward project. Project names belong to their owners.

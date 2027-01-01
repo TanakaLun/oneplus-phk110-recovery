@@ -1,0 +1,288 @@
+diff --git a/crates/skyward-binder/src/parcel.rs b/crates/skyward-binder/src/parcel.rs
+index 0e6e510..920c99b 100644
+--- a/crates/skyward-binder/src/parcel.rs
++++ b/crates/skyward-binder/src/parcel.rs
+@@ -4,6 +4,16 @@ use anyhow::{bail, Context, Result};
+ /// on it: it tells apart the copies of libbinder a phone carries, and the one
+ /// the recovery's own programs are built from is the recovery copy.
+ const HEADER: i32 = i32::from_be_bytes(*b"RECO");
++const SYSTEM_HEADER: i32 = i32::from_be_bytes(*b"SYST");
++
++/// Some stock recoveries, including PHK110's, ship the system build of
++/// libbinder. Calls must carry the mark that their service manager reads.
++fn call_header() -> i32 {
++    match skyward_sys::prop("ro.skyward.binder_header").as_deref() {
++        Some("SYST") => SYSTEM_HEADER,
++        _ => HEADER,
++    }
++}
+ 
+ /// Strict mode gathers violations rather than acting on them; a caller with
+ /// no policy of its own still sets that bit.
+@@ -73,10 +83,14 @@ impl Parcel {
+     /// A call to `interface`, opened with the header libbinder reads before
+     /// it looks at anything the method itself takes.
+     pub fn call(interface: &str) -> Parcel {
++        Self::call_with_header(interface, call_header())
++    }
++
++    fn call_with_header(interface: &str, header: i32) -> Parcel {
+         let mut p = Parcel::default();
+         p.i32(STRICT_MODE_PENALTY_GATHER);
+         p.i32(UNSET_WORK_SOURCE);
+-        p.i32(HEADER);
++        p.i32(header);
+         p.string(interface);
+         p
+     }
+@@ -317,6 +331,19 @@ mod tests {
+         assert_eq!(r.here(), p.bytes().len(), "the header is all of it");
+     }
+ 
++    #[test]
++    fn a_system_libbinder_call_keeps_the_interface_and_arguments() {
++        let mut p = Parcel::call_with_header("android.os.IServiceManager", SYSTEM_HEADER);
++        p.string("example.IService/default");
++        let mut r = Reader::new(p.bytes());
++        assert_eq!(r.i32().unwrap(), i32::MIN);
++        assert_eq!(r.i32().unwrap(), -1);
++        assert_eq!(r.i32().unwrap(), 0x5359_5354);
++        assert_eq!(r.string().unwrap(), "android.os.IServiceManager");
++        assert_eq!(r.string().unwrap(), "example.IService/default");
++        assert_eq!(r.here(), p.bytes().len());
++    }
++
+     #[test]
+     fn the_header_of_a_call_gives_its_interface_whichever_libbinder_wrote_it() {
+         let mut ours = Parcel::call("a.b.IC");
+diff --git a/crates/skyward-config/src/lib.rs b/crates/skyward-config/src/lib.rs
+index 99a63f3..c7686b0 100644
+--- a/crates/skyward-config/src/lib.rs
++++ b/crates/skyward-config/src/lib.rs
+@@ -341,6 +341,9 @@ pub struct Device {
+     /// System property that carries the vendor OS version.
+     #[serde(default = "default_os_version_prop")]
+     pub os_version_prop: String,
++    /// The call-header mark in the stock recovery's libbinder build.
++    #[serde(default = "default_binder_header")]
++    pub binder_header: String,
+ }
+ 
+ #[derive(Debug, Clone, Default, Deserialize)]
+@@ -541,6 +544,10 @@ fn default_os_version_prop() -> String {
+     "ro.build.display.id".into()
+ }
+ 
++fn default_binder_header() -> String {
++    "RECO".into()
++}
++
+ fn default_module_sources() -> Vec<String> {
+     vec!["vendor_boot".into(), "vendor_dlkm".into(), "vendor".into()]
+ }
+@@ -571,6 +578,7 @@ impl DeviceConfig {
+ 
+     pub fn parse(text: &str) -> Result<Self> {
+         let cfg: DeviceConfig = toml::from_str(text).context("parse device config")?;
++        ensure!(matches!(cfg.device.binder_header.as_str(), "RECO" | "SYST"), "device.binder_header must be RECO or SYST");
+         for log in &cfg.wipe.logs {
+             let path = Path::new(log);
+             let plain = path.components().all(|c| matches!(c, std::path::Component::RootDir | std::path::Component::Normal(_)));
+@@ -717,12 +725,20 @@ mod tests {
+         assert_eq!(cfg.device.codename, "nezha");
+         assert!(cfg.device.ab);
+         assert_eq!(cfg.device.os_version_prop, "ro.build.display.id");
++        assert_eq!(cfg.device.binder_header, "RECO");
+         assert_eq!(cfg.modules.sources, default_module_sources());
+         assert!(cfg.modules.load.is_empty());
+         assert_eq!((cfg.firmware, cfg.wlan, cfg.update), (None, None, None), "a phone may have none of them");
+         assert_eq!(cfg.logd, None, "a recovery's own logd usually has all it needs");
+     }
+ 
++    #[test]
++    fn a_stock_recovery_may_use_the_system_binder_header() {
++        let cfg = DeviceConfig::parse("[device]\ncodename = \"udon\"\nbinder_header = \"SYST\"\n").unwrap();
++        assert_eq!(cfg.device.binder_header, "SYST");
++        assert!(DeviceConfig::parse("[device]\ncodename = \"udon\"\nbinder_header = \"OTHER\"\n").is_err());
++    }
++
+     #[test]
+     fn nezha_gives_its_logd_the_libraries_its_recovery_leaves_out() {
+         let cfg = DeviceConfig::parse(include_str!("../../../devices/nezha.toml")).unwrap();
+diff --git a/crates/skyward-info/src/lib.rs b/crates/skyward-info/src/lib.rs
+index d6ef6a7..7e43b56 100644
+--- a/crates/skyward-info/src/lib.rs
++++ b/crates/skyward-info/src/lib.rs
+@@ -615,11 +615,13 @@ fn online(dir: &Path) -> Result<bool> {
+ /// What a power supply's `online` file says, as reading it went. A supply
+ /// without one has no say, and one whose driver cannot tell yet, as
+ /// Qualcomm's USB-C connector cannot early in a boot, answers "try again":
+-/// either is taken as offline, and the next reading asks again.
++/// either is taken as offline, and the next reading asks again. A shared
++/// driver can also expose a wireless supply on a phone with no wireless
++/// hardware, in which case reading it returns ENODEV.
+ fn said_online(read: std::io::Result<String>) -> std::io::Result<bool> {
+     match read {
+         Ok(s) => Ok(s.trim() == "1"),
+-        Err(e) if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::WouldBlock) => Ok(false),
++        Err(e) if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::WouldBlock) || e.raw_os_error() == Some(libc::ENODEV) => Ok(false),
+         Err(e) => Err(e),
+     }
+ }
+@@ -791,6 +793,7 @@ mod tests {
+         assert!(!said_online(Ok("0\n".into())).unwrap());
+         assert!(!said_online(Err(Error::from(ErrorKind::WouldBlock))).unwrap(), "Qualcomm's USB-C connector early in a boot");
+         assert!(!said_online(Err(Error::from(ErrorKind::NotFound))).unwrap(), "a supply without the file");
++        assert!(!said_online(Err(Error::from_raw_os_error(libc::ENODEV))).unwrap(), "an OPlus wireless supply without wireless hardware");
+         assert!(said_online(Err(Error::from(ErrorKind::PermissionDenied))).is_err(), "anything else is an error");
+     }
+ }
+diff --git a/crates/skyward-pack/src/main.rs b/crates/skyward-pack/src/main.rs
+index 1ebe64b..5f3d950 100644
+--- a/crates/skyward-pack/src/main.rs
++++ b/crates/skyward-pack/src/main.rs
+@@ -72,6 +72,15 @@ enum Cmd {
+         /// The monospaced typeface's licence, which goes with it.
+         #[arg(long)]
+         mono_license: PathBuf,
++        /// Additional ramdisk symlinks, as relative archive/path=/target.
++        /// Useful where the installed system imports files through aliases
++        /// that its stock recovery does not create.
++        #[arg(long = "link", value_parser = ramdisk_link)]
++        links: Vec<(String, String)>,
++        /// Device-specific compiled SELinux policy, where stock recovery's
++        /// policy lacks permissions needed by the recovery's services.
++        #[arg(long)]
++        sepolicy: Option<PathBuf>,
+         #[arg(long)]
+         out: PathBuf,
+     },
+@@ -129,7 +138,7 @@ fn main() -> Result<()> {
+             img.kernel = BootImage::read(&kernel)?.kernel;
+             write(&out, &img, &img.to_bytes()?)
+         }
+-        Cmd::Recovery { stock, binary, system_init, icu, config, font, mono, mono_license, out } => {
++        Cmd::Recovery { stock, binary, system_init, icu, config, font, mono, mono_license, links, sepolicy, out } => {
+             let size = partition_size(&stock)?;
+             let mut img = BootImage::read(&stock)?;
+             let mut rd = Ramdisk::decode(&img.ramdisk)?;
+@@ -139,7 +148,7 @@ fn main() -> Result<()> {
+                 anyhow::bail!("{} holds {}, which is not a stock recovery", stock.display(), e.name);
+             }
+             let read = |p: &PathBuf| std::fs::read(p).with_context(|| format!("read {}", p.display()));
+-            skyward_config::DeviceConfig::load(&config)?;
++            let cfg = skyward_config::DeviceConfig::load(&config)?;
+             rd.replace(paths::RECOVERY, read(&binary)?)?;
+             // Install scripts look for the commands a stock recovery lacks
+             // among its programs, and its unzip there too, a link to ziptool
+@@ -153,6 +162,12 @@ fn main() -> Result<()> {
+             rd.add(paths::FONT, 0o644, read(&font)?)?;
+             rd.add(paths::MONO, 0o644, read(&mono)?)?;
+             rd.add(paths::MONO_LICENSE, 0o644, read(&mono_license)?)?;
++            for (name, target) in links {
++                rd.link(&name, &target)?;
++            }
++            if let Some(policy) = sepolicy {
++                rd.replace("sepolicy", read(&policy)?)?;
++            }
+             // A stock ramdisk may run logd without any scheduling profiles,
+             // and logd stops as soon as it cannot find the one it asks for.
+             if rd.find(paths::TASK_PROFILES).is_none() {
+@@ -174,6 +189,7 @@ fn main() -> Result<()> {
+                 .data;
+             let mut props = without(stock_props, &BUILD_VERSION);
+             props.extend_from_slice(b"\nro.secure=0\nro.adb.secure=0\nro.debuggable=1\nro.ota.allow_downgrade=true\n");
++            props.extend_from_slice(format!("ro.skyward.binder_header={}\n", cfg.device.binder_header).as_bytes());
+             rd.replace(paths::PROP_DEFAULT, props)?;
+             img.ramdisk = rd.encode()?;
+             let bytes = img.to_bytes()?;
+@@ -201,6 +217,18 @@ fn main() -> Result<()> {
+     }
+ }
+ 
++fn ramdisk_link(text: &str) -> std::result::Result<(String, String), String> {
++    let (name, target) = text.split_once('=').ok_or("expected archive/path=/target")?;
++    let path = Path::new(name);
++    if name.is_empty() || path.is_absolute() || !path.components().all(|c| matches!(c, std::path::Component::Normal(_))) {
++        return Err("the archive path must be relative and contain no parent components".into());
++    }
++    if target.is_empty() || target.contains('\0') {
++        return Err("the symlink target must be nonempty and contain no NUL".into());
++    }
++    Ok((name.into(), target.into()))
++}
++
+ /// The partition a recovery is made on, as a full update package names it.
+ const RECOVERY: &str = "recovery";
+ 
+@@ -318,6 +346,14 @@ fn list(image: &Path) -> Result<()> {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn additional_links_stay_inside_the_ramdisk() {
++        assert_eq!(ramdisk_link("mnt/vendor/my_manifest=/my_manifest").unwrap(), ("mnt/vendor/my_manifest".into(), "/my_manifest".into()));
++        for bad in ["missing-target", "=/my_manifest", "/outside=target", "../outside=target", "mnt/../outside=target", "mnt/link="] {
++            assert!(ramdisk_link(bad).is_err(), "{bad}");
++        }
++    }
++
+     #[test]
+     fn the_lines_that_set_a_name_are_the_only_ones_left_out() {
+         let props = b"ro.build.id=TQ\nro.build.version.release=13\nro.build.version.release_or_codename=13\nro.product.name=ishtar\n\
+diff --git a/crates/skyward-sys/src/ueventd.rs b/crates/skyward-sys/src/ueventd.rs
+index c2e51de..cc29b1f 100644
+--- a/crates/skyward-sys/src/ueventd.rs
++++ b/crates/skyward-sys/src/ueventd.rs
+@@ -9,7 +9,7 @@ pub const GROUP_FILES: [&str; 2] = ["/vendor/etc/group", "/odm/etc/group"];
+ /// The accounts Android fixes once and for all. The rules, and the init
+ /// scripts of the phone's own programs, name them rather than their
+ /// numbers, and a recovery has no list of its own to look them up in.
+-const ACCOUNTS: [(&str, u32); 33] = [
++const ACCOUNTS: [(&str, u32); 34] = [
+     ("root", 0),
+     ("system", 1000),
+     ("radio", 1001),
+@@ -39,6 +39,7 @@ const ACCOUNTS: [(&str, u32); 33] = [
+     ("audioserver", 1041),
+     ("cameraserver", 1047),
+     ("shell", 2000),
++    ("inet", 3003),
+     ("readproc", 3009),
+     ("wakelock", 3010),
+     ("uhid", 3011),
+@@ -212,6 +213,14 @@ mod tests {
+         assert_eq!(parsed, vec![Rule { path: "/dev/smcinvoke".into(), mode: 0o660, uid: 1000, gid: 1026 }]);
+     }
+ 
++    #[test]
++    fn the_standard_inet_group_needs_no_vendor_account_file() {
++        let known = known();
++        assert_eq!(account(&known, "inet"), Some(3003));
++        let parsed = rules("/dev/network 0660 system inet\n", &known);
++        assert_eq!(parsed, vec![Rule { path: "/dev/network".into(), mode: 0o660, uid: 1000, gid: 3003 }]);
++    }
++
+     #[test]
+     fn lines_that_are_not_about_a_device_node_are_passed_over() {
+         let text = "# a comment\n\
+diff --git a/crates/skyward/src/ui.rs b/crates/skyward/src/ui.rs
+index 33e427a..f2b5c89 100644
+--- a/crates/skyward/src/ui.rs
++++ b/crates/skyward/src/ui.rs
+@@ -140,11 +140,13 @@ impl Backlight {
+ /// 14 and the K80 series and one of the K90's give it only as the level
+ /// their factory tests drive the panel to, on the backlight's own scale:
+ /// the 13 Ultra's panels give that level as well, and it comes to the same
+-/// half of their range as the normal maximum they give.
+-const NORMAL_MAX: [(&str, &str); 3] = [
++/// half of their range as the normal maximum they give. OPlus panels give
++/// their normal backlight maximum on the backlight driver's scale too.
++const NORMAL_MAX: [(&str, &str); 4] = [
+     ("mi,normal-max-brightness-clone", "mi,max-brightness-clone"),
+     ("mi,max-brightness-normal", "qcom,mdss-dsi-bl-max-level"),
+     ("mi,mdss-dsi-fac-bl-max-level", "qcom,mdss-dsi-bl-max-level"),
++    ("oplus,dsi-bl-normal-max-level", "qcom,mdss-dsi-bl-max-level"),
+ ];
+ 
+ /// The raw backlight level, out of `max`, at the panel's normal maximum.

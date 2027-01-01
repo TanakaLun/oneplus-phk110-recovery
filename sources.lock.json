@@ -1,0 +1,55 @@
+{
+  "device": {
+    "model": "OnePlus Ace 2",
+    "model_number": "PHK110",
+    "codename": "udon",
+    "project": "22803",
+    "firmware": "PHK110_16.0.5.1201(CN01)",
+    "android": 16,
+    "security_patch": "2026-08-01"
+  },
+  "skyward": {
+    "url": "https://github.com/kirklin/skyward.git",
+    "revision": "5a2e966b7be83ec82bda3d902cd0c0ef1ebc4f1e",
+    "rust": "1.100.0",
+    "ndk": "r29",
+    "cargo_ndk": "4.1.2"
+  },
+  "yarp": {
+    "manifest_url": "https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git",
+    "manifest_revision": "814b553116ceedde197f70389cff9661d81d8337",
+    "manifest_branch": "twrp-16.0",
+    "manifest_file_sha256": "2dccc1db8e2b975cbfd2a060d7cbc6bc6f425bb6f0e53bee1acf1a44d0c518a5",
+    "recovery_revision": "06dee2564f56ed0ab319686dfd3302d8ed06276d"
+  },
+  "firmware_images": {
+    "boot": {
+      "bytes": 201326592,
+      "sha256": "ecbbb20812606dea0ac72485fdc1bb7744933a279fc5ae74ed2f1201375b42f5"
+    },
+    "recovery": {
+      "bytes": 104857600,
+      "sha256": "2a58d75d77dd7e06f19cbe477925c34a60f6205a1e4e2c65ba3ff59e84f6c6c2"
+    },
+    "vendor_boot": {
+      "bytes": 201326592,
+      "sha256": "2a33558dc11d8c5261d903be2b53fe40f0f7cf6822e140b33a0111aa723fd751"
+    },
+    "vendor": {
+      "bytes": 677068800,
+      "sha256": "501c060e4c79d3df4449d0c6e24212f2b7ba3b4744df6088fabeafc4a42c2c62"
+    },
+    "odm": {
+      "bytes": 1686441984,
+      "sha256": "83e0869b71d939f27d22bb690ac6401d2532eb1e046ff9272949e2fd7b5bbeb9"
+    },
+    "system": {
+      "bytes": 994959360,
+      "sha256": "a5a5f38a24495ed97ce50053e071f190308cc80d33e3a6ae9809fee26c533e48"
+    },
+    "system_ext": {
+      "bytes": 903614464,
+      "sha256": "65af43792202ae33159cd56b16b84d33144957b41c0c2b51a9dc45c91b933278"
+    }
+  }
+}

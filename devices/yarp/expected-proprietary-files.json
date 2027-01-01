@@ -1,0 +1,442 @@
+{
+  "vendor/bin/qseecomd": {
+    "source": "stock/files/vendor/bin/qseecomd",
+    "sha256": "be82385357dd80d91fb94ab6b7d25eb5d0566c018fa1f7fc38f6f478f406578a"
+  },
+  "vendor/bin/ssgtzd": {
+    "source": "stock/files/vendor/bin/ssgtzd",
+    "sha256": "7a28dbe141b4259047252b913b0922f3a9d5b27762f4e4d104dcb0b16a26f16a"
+  },
+  "vendor/bin/hw/android.hardware.security.keymint-service-qti": {
+    "source": "stock/files/vendor/bin/hw/android.hardware.security.keymint-service-qti",
+    "sha256": "6f759625e8f1463dcc4b282e04503df5c49c0c0835bb7dee7f3f2f46c41ba0e9"
+  },
+  "vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti": {
+    "source": "stock/files/vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti",
+    "sha256": "2f0538bf02cf62a0cb66e8351205edbef28b0e77d6d6da2175310becc71df2a6"
+  },
+  "vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so": {
+    "source": "stock/files/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so",
+    "sha256": "4e0d3b867a1d9a8db054c7e57fe67dd189f463f0bdd72ead5b68990e669944fd"
+  },
+  "vendor/bin/touchDaemon": {
+    "source": "recovery.img:system/bin/touchDaemon",
+    "sha256": "a8d27006d6dcd4e3c024dfcf9b3fbcb343b282b50ef73098b998561b9d30706f"
+  },
+  "odm/firmware/tp/22803/FW_S3910_TIANMA.img": {
+    "source": "stock/files/odm/firmware/tp/22803/FW_S3910_TIANMA.img",
+    "sha256": "08d10b4f524743bed99cc3894c778686071df4c316d61923c0b1069e4ee7277a"
+  },
+  "odm/firmware/tp/22803/FW_S3910_TIANMA_FAE.img": {
+    "source": "stock/files/odm/firmware/tp/22803/FW_S3910_TIANMA_FAE.img",
+    "sha256": "f21807f2de3840230c129a687a31795b9b6da0f6f426c02df9032859edb877ec"
+  },
+  "odm/firmware/tp/22803/FW_S3910_TIANMA_HBP.img": {
+    "source": "stock/files/odm/firmware/tp/22803/FW_S3910_TIANMA_HBP.img",
+    "sha256": "cfe1db71f1706b3b9b4b96766c4af0b11fb733161a261cd7577693d0ee978094"
+  },
+  "odm/firmware/tp/22803/FW_S3910_TIANMA_HBP_FAE.img": {
+    "source": "stock/files/odm/firmware/tp/22803/FW_S3910_TIANMA_HBP_FAE.img",
+    "sha256": "45ca424be64277ba6bac76b08131f51d62672982788b96f510fdbced05b78d80"
+  },
+  "odm/firmware/tp/22803/FW_S3910_TIANMA_sys_edge_touch_config.img": {
+    "source": "stock/files/odm/firmware/tp/22803/FW_S3910_TIANMA_sys_edge_touch_config.img",
+    "sha256": "a8ef58b79ccf455fa86b87a55206cafb2539c226be4fd533b66fcf2ec1f2743f"
+  },
+  "odm/firmware/tp/22803/LIB_S3910_TIANMA_HBP.so": {
+    "source": "stock/files/odm/firmware/tp/22803/LIB_S3910_TIANMA_HBP.so",
+    "sha256": "4b2a81e561276f36499d29c37454f1840a56f73f4f33c1fa8368043c70f56e88"
+  },
+  "odm/firmware/tp/22803/LIMIT_S3910_TIANMA.img": {
+    "source": "stock/files/odm/firmware/tp/22803/LIMIT_S3910_TIANMA.img",
+    "sha256": "b159e9e1bbae0b3972eee4ef10352e8123b760707dad577fb55b897abf9fb460"
+  },
+  "odm/firmware/tp/22803/LIMIT_S3910_TIANMA_AGING.img": {
+    "source": "stock/files/odm/firmware/tp/22803/LIMIT_S3910_TIANMA_AGING.img",
+    "sha256": "b159e9e1bbae0b3972eee4ef10352e8123b760707dad577fb55b897abf9fb460"
+  },
+  "odm/firmware/tp/22803/LIMIT_S3910_TIANMA_HBP.img": {
+    "source": "stock/files/odm/firmware/tp/22803/LIMIT_S3910_TIANMA_HBP.img",
+    "sha256": "b159e9e1bbae0b3972eee4ef10352e8123b760707dad577fb55b897abf9fb460"
+  },
+  "odm/firmware/tp/22803/sys_edge_touch_config.xml": {
+    "source": "stock/files/odm/firmware/tp/22803/sys_edge_touch_config.xml",
+    "sha256": "a8ef58b79ccf455fa86b87a55206cafb2539c226be4fd533b66fcf2ec1f2743f"
+  },
+  "vendor/lib64/libspl.so": {
+    "source": "stock/files/vendor/lib64/libspl.so",
+    "sha256": "b657ab09f2f12e0f81b514ecbbed68c1eb586bf2684ce64306e5840700670bfd"
+  },
+  "vendor/lib64/libssd.so": {
+    "source": "stock/files/vendor/lib64/libssd.so",
+    "sha256": "64b060fef67880e6374ad7a2c642d66796a84f4b92623a9a21734b482cf5bd11"
+  },
+  "vendor/lib64/libdrmfs.so": {
+    "source": "stock/files/vendor/lib64/libdrmfs.so",
+    "sha256": "76a691968e34203282e77714339861668fa4ac0211842a9c72d077eb4f9057df"
+  },
+  "vendor/lib64/libdrmtime.so": {
+    "source": "stock/files/vendor/lib64/libdrmtime.so",
+    "sha256": "50f509c15984a751039d117a76731a6a5d450d42cd0e3884e78e44bfa2ad646e"
+  },
+  "vendor/lib64/libops.so": {
+    "source": "stock/files/vendor/lib64/libops.so",
+    "sha256": "0b65e8686c13ece3b5d9130f23184aacac584f47e573f439cb7fe4bafc9d5f04"
+  },
+  "vendor/lib64/librpmb.so": {
+    "source": "stock/files/vendor/lib64/librpmb.so",
+    "sha256": "c8e12a4abb92cb0179b04519bfe711f31bc03923322bd60c73bb058d96864bf0"
+  },
+  "vendor/lib64/libGPreqcancel.so": {
+    "source": "stock/files/vendor/lib64/libGPreqcancel.so",
+    "sha256": "e8d4672d607af7dd0071d13fb2b9c821da735cbdc209b84d4056df00e24d9a01"
+  },
+  "vendor/lib64/libqisl.so": {
+    "source": "stock/files/vendor/lib64/libqisl.so",
+    "sha256": "74acadc4be885d7d46f39427ba5d63e40215fb74f67d58068f8123fdf271f456"
+  },
+  "vendor/lib64/libcutils.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libcutils.so",
+    "sha256": "9f0d9b689afab0c331053a7c5826959e964145a6376399d01a289ea51f3ae0e8"
+  },
+  "vendor/lib64/libutils.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libutils.so",
+    "sha256": "4e79345702a63bd6ccfab277028060d8cfc11fc9bcfdf85629b4b59a82b1a009"
+  },
+  "vendor/lib64/liblog.so": {
+    "source": "recovery.img:system/lib64/liblog.so",
+    "sha256": "b84b988968db70d390a4081ee9b125a84e55cd172779eda980f268270beb06ce"
+  },
+  "vendor/lib64/libQSEEComAPI.so": {
+    "source": "stock/files/vendor/lib64/libQSEEComAPI.so",
+    "sha256": "7df6de3cda9b2c2cf839df63c365cd6814877898572a13ef86a5b34e07c79435"
+  },
+  "vendor/lib64/libc++.so": {
+    "source": "stock/files/system/system/lib64/libc++.so",
+    "sha256": "2267f93b8b3c9d1967f1833d5f71c7312213c43bb291250cf772800763037fb9"
+  },
+  "vendor/lib64/libqcbor.so": {
+    "source": "stock/files/vendor/lib64/libqcbor.so",
+    "sha256": "880f55ba65846a288d912594ef9c8a156166f2906d0e8a68ba14d52fa3d034f7"
+  },
+  "vendor/lib64/libminksocket_vendor.so": {
+    "source": "stock/files/vendor/lib64/libminksocket_vendor.so",
+    "sha256": "896f7de1dedd4e07446b9303eaf306ee13078eaaf3bf1f55e9548275b131a311"
+  },
+  "vendor/lib64/libminkdescriptor.so": {
+    "source": "stock/files/vendor/lib64/libminkdescriptor.so",
+    "sha256": "4e95de8b3a5d51ca04c0703ea3011c6344cd6018a2f752e939391a5ac4df6b7f"
+  },
+  "vendor/lib64/libjsoncpp.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libjsoncpp.so",
+    "sha256": "9ca2539db249d5c01bd57bf3862c7571e68b4e74a4bd98f1ba6fc954d4d8cb04"
+  },
+  "vendor/lib64/libcrypto.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libcrypto.so",
+    "sha256": "cec01c394c486cc3bcaa533b145bcb31fca968555b2af0d078b9b61460bf76cf"
+  },
+  "vendor/lib64/libcurl.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libcurl.so",
+    "sha256": "b7b2b1a4bcf725e8f31b61381bd25645a6cea68b24c0598284290c2e6e3a4811"
+  },
+  "vendor/lib64/libqmi_common_so.so": {
+    "source": "stock/files/vendor/lib64/libqmi_common_so.so",
+    "sha256": "7693f52fb1ad2c278e71b9b80b19126f984d7c97908258cb095c4656475025a1"
+  },
+  "vendor/lib64/libqmi_csi.so": {
+    "source": "stock/files/vendor/lib64/libqmi_csi.so",
+    "sha256": "ad2a8d14d145e0ee95e61347015286fed11c47d669415acc75eaaaa6e2e840af"
+  },
+  "vendor/lib64/libqmi_cci.so": {
+    "source": "stock/files/vendor/lib64/libqmi_cci.so",
+    "sha256": "29c207cc264e0d53d2124ad81f0a0df56308a0171eea1aad4ba3e138588337e3"
+  },
+  "vendor/lib64/libdsi_netctrl.so": {
+    "source": "stock/files/vendor/lib64/libdsi_netctrl.so",
+    "sha256": "0c6c4134681fb0910076ad00726ce34114603266dcaae0fe9ee6a5c4168c6449"
+  },
+  "vendor/lib64/libqrtr.so": {
+    "source": "stock/files/vendor/lib64/libqrtr.so",
+    "sha256": "3f64ba25b4958fe9a5d1f1744dfd60a0ef70493cf31bce9bd3b04be1e0ded141"
+  },
+  "vendor/lib64/libbase.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libbase.so",
+    "sha256": "6580d0165d851ad56c9ca2f59d1011700602bb7c4c1eb42a679d6b885d83a94e"
+  },
+  "vendor/lib64/libhardware.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libhardware.so",
+    "sha256": "c3c4b84de7b81ad9d63bf9dde8549700d4004eee284773932042633010a0ac9d"
+  },
+  "vendor/lib64/libbinder_ndk.so": {
+    "source": "recovery.img:system/lib64/libbinder_ndk.so",
+    "sha256": "5f3acfb933bcd57c605d69623cfaea30b17e81759cdff61334aaa1d9951081cb"
+  },
+  "vendor/lib64/libhidlbase.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libhidlbase.so",
+    "sha256": "601b68f30df5668d3ed5f93f5d60dd2c03ec1e1b1b99a68cd0ea5e5f4df9dd5f"
+  },
+  "vendor/lib64/android.hardware.keymaster@4.0.so": {
+    "source": "stock/files/vendor/lib64/android.hardware.keymaster@4.0.so",
+    "sha256": "139456827cd98f1778671efd63cec6df30792183c9148bba57285bbda11b5f57"
+  },
+  "vendor/lib64/libqtikeymint.so": {
+    "source": "stock/files/vendor/lib64/libqtikeymint.so",
+    "sha256": "07aa57ccada439c795418ca284259d8ce6641ba6267f4cb7fb9e46ceece89d38"
+  },
+  "vendor/lib64/android.hardware.security.keymint-V1-ndk_platform.so": {
+    "source": "com.android.vndk.v32.apex:lib64/android.hardware.security.keymint-V1-ndk_platform.so",
+    "sha256": "0c8ad04e8927615094cb3e81020cda7248cde6115ae802aa9ffe59e121efc62a"
+  },
+  "vendor/lib64/android.hardware.security.secureclock-V1-ndk_platform.so": {
+    "source": "com.android.vndk.v32.apex:lib64/android.hardware.security.secureclock-V1-ndk_platform.so",
+    "sha256": "a0dabe0f4dc4a0de4e9a0d572414c36d313ec79fe07a2165152868fbcd77d97d"
+  },
+  "vendor/lib64/android.hardware.security.sharedsecret-V1-ndk_platform.so": {
+    "source": "com.android.vndk.v32.apex:lib64/android.hardware.security.sharedsecret-V1-ndk_platform.so",
+    "sha256": "f573d6c969ff1133108118df1c56dddfb75c43ea37876768602785553c80baac"
+  },
+  "vendor/lib64/android.hardware.gatekeeper@1.0.so": {
+    "source": "stock/files/vendor/lib64/android.hardware.gatekeeper@1.0.so",
+    "sha256": "8e99e2dd437179a96cef62c0e93e36bf490888edb2fac4e99dcd172de449aaf6"
+  },
+  "vendor/lib64/libkeymasterdeviceutils.so": {
+    "source": "stock/files/vendor/lib64/libkeymasterdeviceutils.so",
+    "sha256": "1aecc86929ec95e67f16190a6f4a0e71684f9e7ec0b8f57029d177bfdfbc89e5"
+  },
+  "vendor/lib64/vendor.oplus.hardware.touch-V2-ndk_platform.so": {
+    "source": "recovery.img:system/lib64/vendor.oplus.hardware.touch-V2-ndk_platform.so",
+    "sha256": "e8fefb6e4ea6ced6f7fc7d33b5e84762f98ee8c6b11528aca066e18435cabefe"
+  },
+  "vendor/lib64/libbinder.so": {
+    "source": "recovery.img:system/lib64/libbinder.so",
+    "sha256": "abcb0fce84de629358a181ef23da928441d94487dc2f1de40085c5d7f4c87527"
+  },
+  "vendor/lib64/libhwbinder.so": {
+    "source": "stock/files/vendor/lib64/libhwbinder.so",
+    "sha256": "a4b99f5e0a368dabd4c8645aa3aef562e0450d5a2a2e905fe121a678c2583a2c"
+  },
+  "vendor/lib64/libtinyxml2.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libtinyxml2.so",
+    "sha256": "a11f5c029126e3967caac763d367346d672068396f4e4ddf31c3c091020149e9"
+  },
+  "vendor/lib64/libdiag.so": {
+    "source": "stock/files/vendor/lib64/libdiag.so",
+    "sha256": "1dbb6dceea965b2b680e332ed6927892ee22832387924f9c52286fcfb308fffc"
+  },
+  "vendor/lib64/libxml2.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libxml2.so",
+    "sha256": "644a4c18aea639e604e094a70d300fe208db32c8dee013a5afb6929741bb9718"
+  },
+  "vendor/lib64/libtime_genoff.so": {
+    "source": "stock/files/vendor/lib64/libtime_genoff.so",
+    "sha256": "150cf6f527a68b77056d3e4b75bfe94293c09072ac392fe5ad507c2ead2144dc"
+  },
+  "vendor/lib64/libdrm.so": {
+    "source": "stock/files/vendor/lib64/libdrm.so",
+    "sha256": "3c45841c1dc9516d6ac526a4f3174a18b3a7a9f4010cd61e003b3643e227e54e"
+  },
+  "vendor/lib64/libdisplayconfig.qti.so": {
+    "source": "stock/files/vendor/lib64/libdisplayconfig.qti.so",
+    "sha256": "c01f0b42f2c2fb97aaa51b27e325a2818fe0961710fe44225c6c766fdf2ec622"
+  },
+  "vendor/lib64/libGPreqcancel_svc.so": {
+    "source": "stock/files/vendor/lib64/libGPreqcancel_svc.so",
+    "sha256": "a0064d6f2acde18dedf456fca8620e9d5db139ee3d2728a9fabdc8d7541d10dc"
+  },
+  "vendor/lib64/libprocessgroup.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libprocessgroup.so",
+    "sha256": "255c4ceaf678d3f08320311abefb25819f14f78aa604c8850fce13ae4c0666ad"
+  },
+  "vendor/lib64/libvndksupport.so": {
+    "source": "recovery.img:system/lib64/libvndksupport.so",
+    "sha256": "6d28d3ed2ae57e5c58125960ee0dad1152da28fe2f9569e80e49d7f55d4cb2f2"
+  },
+  "vendor/lib64/libion.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libion.so",
+    "sha256": "3ddddde9674fc23858bfdc989467ac7e4ad581e401bab542be23d1355aae8fc4"
+  },
+  "vendor/lib64/libdmabufheap.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libdmabufheap.so",
+    "sha256": "8d71d27028cb96cadd2f2c889778977f41fcc0a03fb13aa2f958d8a784eba61a"
+  },
+  "vendor/lib64/libvmmem.so": {
+    "source": "stock/files/vendor/lib64/libvmmem.so",
+    "sha256": "0d95b87347448850731260da6c0c3279ff58ea4a95cff100813d48edce4f6dac"
+  },
+  "vendor/lib64/libssl.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libssl.so",
+    "sha256": "5cb3711b0e55a4df3d011199f0b86e90d379cc43b5272876e3c5b20229a048f3"
+  },
+  "vendor/lib64/libz.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libz.so",
+    "sha256": "dcebf99a62897a36aa5a6e2e4c2c74140b687efc45043bb39feaf9aa966655cf"
+  },
+  "vendor/lib64/libqmi_encdec.so": {
+    "source": "stock/files/vendor/lib64/libqmi_encdec.so",
+    "sha256": "00bb17b81811d7facd73da34239b34f66f64ecef849b1df0b38ab8485d990b4f"
+  },
+  "vendor/lib64/libqdi.so": {
+    "source": "stock/files/vendor/lib64/libqdi.so",
+    "sha256": "1e121d08286374ca02e9639edf3eb2ba932f68b563fc316d926e307ccba83fd3"
+  },
+  "vendor/lib64/libnetmgr.so": {
+    "source": "stock/files/vendor/lib64/libnetmgr.so",
+    "sha256": "9888cec2aa336d42c5b0439ef2636a7cc9ed7a14943b468ecc192d6e21361e57"
+  },
+  "vendor/lib64/libdsutils.so": {
+    "source": "stock/files/vendor/lib64/libdsutils.so",
+    "sha256": "3639e76b9f708ce98b1978243e42ff5dff94cc96a6b4b414672c5086c5000039"
+  },
+  "vendor/lib64/libconfigdb.so": {
+    "source": "stock/files/vendor/lib64/libconfigdb.so",
+    "sha256": "94a91535291d2474e9901534fb6e40ab13151333a1944f39b6ba0c71c2088417"
+  },
+  "vendor/lib64/libqmiservices.so": {
+    "source": "stock/files/vendor/lib64/libqmiservices.so",
+    "sha256": "7557bed0fe98f44076e6bc54a2c5fffe42627cd9d3718e874ec6588e70bed811"
+  },
+  "vendor/lib64/libqmi_client_qmux.so": {
+    "source": "stock/files/vendor/lib64/libqmi_client_qmux.so",
+    "sha256": "7e081cd95f8e4a57c2d679faa65ff16f23d44be5aa998e6435f9b23cac361701"
+  },
+  "vendor/lib64/libqmi_client_helper.so": {
+    "source": "stock/files/vendor/lib64/libqmi_client_helper.so",
+    "sha256": "b7f452fcae44e483f436a0dc9c656e1bb64e6186c456d9d3372c7325cf0bd3f2"
+  },
+  "vendor/lib64/libqmi.so": {
+    "source": "stock/files/vendor/lib64/libqmi.so",
+    "sha256": "d64350dedb8ca8d7b5d8b7e9f39755506d0827751fe87bda7b5151273aa42985"
+  },
+  "vendor/lib64/libandroid_runtime_lazy.so": {
+    "source": "recovery.img:system/lib64/libandroid_runtime_lazy.so",
+    "sha256": "482ac42eba5484647e05292b12bf2588e24fadce9769d146d07b1528bf4afee6"
+  },
+  "vendor/lib64/android.hardware.keymaster@3.0.so": {
+    "source": "stock/files/vendor/lib64/android.hardware.keymaster@3.0.so",
+    "sha256": "6fa204933735858f5dc13e7b9142d29315ea5515173107314295924a7571a333"
+  },
+  "vendor/lib64/libkeymaster_messages.so": {
+    "source": "stock/files/vendor/lib64/libkeymaster_messages.so",
+    "sha256": "600f1abaeff805f3d3843f803dd586cc68acc8b9be36206338d9ae0b04cf3bc1"
+  },
+  "vendor/lib64/android.hardware.keymaster@4.1.so": {
+    "source": "stock/files/vendor/lib64/android.hardware.keymaster@4.1.so",
+    "sha256": "c85a46015030bb0066f4b3440a176fc41674f0db890080bbdf22b3a46279f8db"
+  },
+  "vendor/lib64/libkeymasterutils.so": {
+    "source": "stock/files/vendor/lib64/libkeymasterutils.so",
+    "sha256": "7ab87620d78b0f0fab55a910d15cce1eca45b1211ed921d4159441d1f4cafadd"
+  },
+  "vendor/lib64/libspcom.so": {
+    "source": "stock/files/vendor/lib64/libspcom.so",
+    "sha256": "3ae2444f8da2e77638f1c9eaa434325856f330579d404c504dcb9a5c2077f387"
+  },
+  "vendor/lib64/vendor.display.config@2.0.so": {
+    "source": "stock/files/vendor/lib64/vendor.display.config@2.0.so",
+    "sha256": "f6742f1bb0d880e00e3331a85344baffef1f0579a4aa1d1cd9150eb35dad60eb"
+  },
+  "vendor/lib64/libcgrouprc.so": {
+    "source": "recovery.img:system/lib64/libcgrouprc.so",
+    "sha256": "42cce0a2dac38734bb6128d2055b37ce93f192ebca747fa4e6532370d48b9a42"
+  },
+  "vendor/lib64/libdl_android.so": {
+    "source": "recovery.img:system/lib64/libdl_android.so",
+    "sha256": "fdc5ab781b1ab85f0cf60667f52c1ffd65aa804150cf4e2dcb47725d51cc1f2c"
+  },
+  "vendor/lib64/libhardware_legacy.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libhardware_legacy.so",
+    "sha256": "abd8ece2a52fc92ae32e169d50ec96ff35ef33dae228d0885702367220e8b906"
+  },
+  "vendor/lib64/libnetmgrxfrmutils.so": {
+    "source": "stock/files/vendor/lib64/libnetmgrxfrmutils.so",
+    "sha256": "210dfcda9971992b8586e9d1a9d8b230dd1ee4040fdbdebf1e7695721fcca23d"
+  },
+  "vendor/lib64/libmdmdetect.so": {
+    "source": "stock/files/vendor/lib64/libmdmdetect.so",
+    "sha256": "113dbe114a302b01af23ca4f52063498ddc01290ff8975ee25352b47e6aff772"
+  },
+  "vendor/lib64/libnetutils.so": {
+    "source": "com.android.vndk.v32.apex:lib64/libnetutils.so",
+    "sha256": "e2ec0fa65f763974a956e340295d923d41e54b4e83f67276d994e091bd3f7020"
+  },
+  "vendor/lib64/libxml.so": {
+    "source": "stock/files/vendor/lib64/libxml.so",
+    "sha256": "ab2c0809aaa2b1dfa21d20cf29be5a32e13e8f3133d69d5ed6b376123e7a2654"
+  },
+  "vendor/lib64/libidl.so": {
+    "source": "stock/files/vendor/lib64/libidl.so",
+    "sha256": "0edbee21748990d0219b1f15cb02f8445e90b4f0390f239e8c8b2c217438cde4"
+  },
+  "vendor/lib64/ld-android.so": {
+    "source": "recovery.img:system/lib64/ld-android.so",
+    "sha256": "024f2bce92ac3215812fee7ff3cf12ecdbd342a4cc04391a85cd215f9374000f"
+  },
+  "vendor/lib64/android.system.suspend@1.0.so": {
+    "source": "com.android.vndk.v32.apex:lib64/android.system.suspend@1.0.so",
+    "sha256": "d4cf52df69a54b174ff3a1aadd654811294ade0b071854a371b4d104874d71fa"
+  },
+  "vendor/etc/ueventd.rc": {
+    "source": "stock/files/vendor/etc/ueventd.rc",
+    "sha256": "0a7314844526e97532889afcf824e7ccf562fdbd73a880c35eabd2e73b65d031"
+  },
+  "vendor/lib/modules/1.1/synaptics_tcm2.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/synaptics_tcm2.ko",
+    "sha256": "11ffa11fd61eaa8ab5c9379efaa92ad05ba2ec5c5b850edbf2bb15adabf07014"
+  },
+  "vendor/lib/modules/1.1/olc.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/olc.ko",
+    "sha256": "4879e992abd39df95cb038d58fc31a84b98fcfe05de734b8774eac7438257a38"
+  },
+  "vendor/lib/modules/1.1/oplusboot.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/oplusboot.ko",
+    "sha256": "65fdfe5d226446143fae492c4a793be87ba00e51f0621389c1c172f4fa3a9d08"
+  },
+  "vendor/lib/modules/1.1/smem.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/smem.ko",
+    "sha256": "4fdaa61885ecc3dcccddfac084dfff65c5483b69b7ce609695fde58d7df47f6d"
+  },
+  "vendor/lib/modules/1.1/buildvariant.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/buildvariant.ko",
+    "sha256": "bb4e9ecef0637524b9f747df76c952d098867ac4a39fbad1265c3c053b247058"
+  },
+  "vendor/lib/modules/1.1/simcardnum.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/simcardnum.ko",
+    "sha256": "c575aefb0c88d2f2d09ddc6c5c6a9324989a68c73a7b263e3cdac138bee67afa"
+  },
+  "vendor/lib/modules/1.1/oplus_project.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/oplus_project.ko",
+    "sha256": "3bed72878586822dff24ef55629fc83fa9453416702b2cee2814ddaadf7622ee"
+  },
+  "vendor/lib/modules/1.1/panel_event_notifier.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/panel_event_notifier.ko",
+    "sha256": "b32c1445cd080f08055b7d7899c83d9cb1f06738741dd399ebb6ae4702181506"
+  },
+  "vendor/lib/modules/1.1/oplus_bsp_tp_notify.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/oplus_bsp_tp_notify.ko",
+    "sha256": "2468a12cbc695c59d08ce1fc83c67c4e847b10b5bed83ea146c231a390458c25"
+  },
+  "vendor/lib/modules/1.1/oplus_bsp_tp_custom.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/oplus_bsp_tp_custom.ko",
+    "sha256": "2717aba7ec6c8503862211feb2b5b44e7639934d5ff19e68717404e3cd5c88dd"
+  },
+  "vendor/lib/modules/1.1/oplus_bsp_fw_update.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/oplus_bsp_fw_update.ko",
+    "sha256": "7078b43a86cc84fe1ca2e3d491c1bd9538428b89f2fc3c5e1edace24bde4a703"
+  },
+  "vendor/lib/modules/1.1/device_info.ko": {
+    "source": "stock/files/vendor_boot/lib/modules/device_info.ko",
+    "sha256": "9e4348f58d38fd7d2dcb4352dabf996e9771ba5b4ae22fbeef549fcfaed56f36"
+  },
+  "vendor/lib/modules/1.1/modules.alias": {
+    "source": "stock/files/vendor_boot/lib/modules/modules.alias",
+    "sha256": "93f69085285a73d2eba29178359d82617fad19c0b47c9fa7106559321e685104"
+  },
+  "vendor/lib/modules/1.1/modules.softdep": {
+    "source": "stock/files/vendor_boot/lib/modules/modules.softdep",
+    "sha256": "2fef9f244d4caa0761382bec0e9220fb7338854598cd2d07323dfb4d4b0e68a7"
+  },
+  "vendor/lib/modules/1.1/modules.dep": {
+    "source": "generated from stock/files/vendor_boot/lib/modules/modules.dep",
+    "sha256": "d7d7c6d3d0dfcd5ecafe8b287c5d5d93cbe56f6f8481e6ae41dd0414431600ba"
+  }
+}

@@ -1,0 +1,21 @@
+# All firmware, upstream checkouts, generated trees and images stay local.
+/inputs/
+/.work/
+/out/
+/dist/
+__pycache__/
+*.pyc
+*.img
+*.bin
+*.so
+*.ko
+*.apex
+*.zip
+*.gz
+*.xz
+*.zst
+*.log
+*.pem
+*.key
+.env
+.env.*

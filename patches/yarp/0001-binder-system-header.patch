@@ -1,0 +1,14 @@
+diff --git a/libs/binder/Parcel.cpp b/libs/binder/Parcel.cpp
+index 2c37624..d338eca 100644
+--- a/libs/binder/Parcel.cpp
++++ b/libs/binder/Parcel.cpp
+@@ -949,7 +949,8 @@ void Parcel::updateWorkSourceRequestHeaderPosition() const {
+ #if defined(__ANDROID_VNDK__)
+ constexpr int32_t kHeader = B_PACK_CHARS('V', 'N', 'D', 'R');
+ #elif defined(__ANDROID_RECOVERY__)
+-constexpr int32_t kHeader = B_PACK_CHARS('R', 'E', 'C', 'O');
++// PHK110's stock KeyMint uses the framework binder device and SYST header.
++constexpr int32_t kHeader = B_PACK_CHARS('S', 'Y', 'S', 'T');
+ #else
+ constexpr int32_t kHeader = B_PACK_CHARS('S', 'Y', 'S', 'T');
+ #endif

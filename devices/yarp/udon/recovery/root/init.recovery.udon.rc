@@ -1,0 +1,71 @@
+# PHK110 services from PHK110_16.0.5.1201(CN01).
+# Vendor HAL libraries live in the ramdisk's /vendor after partition probing.
+on property:twrp.modules.loaded=true
+    mkdir /data/vendor 0755 root root
+    mkdir /data/vendor/touch 0770 system system
+    mkdir /data/vendor/touch/log 0770 system system
+    chown system system /dev/tcm_hbp0
+    chmod 0777 /dev/tcm_hbp0
+    start udon.touch
+
+on property:twrp.storage.ready=1
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0755 root root
+    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist noatime nosuid nodev
+    mkdir /firmware 0755 root root
+    mount vfat /dev/block/by-name/modem${ro.boot.slot_suffix} /firmware ro
+    mkdir /vendor/firmware_mnt 0755 root root
+    mount none /firmware /vendor/firmware_mnt bind
+    chmod 0660 /dev/qseecom
+    chown system drmrpc /dev/qseecom
+    chmod 0664 /dev/ion
+    chown system system /dev/ion
+    install_keyring
+    start udon.qseecomd
+
+on property:twrp.storage.ready=1 && property:vendor.sys.listeners.registered=true
+    start udon.ssgtzd
+    start udon.keymint
+    start udon.gatekeeper
+
+service udon.touch /vendor/bin/touchDaemon
+    class core
+    disabled
+    user root
+    group system input root
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    seclabel u:r:recovery:s0
+
+service udon.qseecomd /vendor/bin/qseecomd
+    disabled
+    user root
+    group root drmrpc
+    socket notify-topology stream 0660 system drmrpc
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    seclabel u:r:recovery:s0
+
+service udon.ssgtzd /vendor/bin/ssgtzd
+    disabled
+    user system
+    group system
+    socket ssgtzd stream 0660 system inet
+    socket ssgtzd_opener stream 0660 system inet
+    socket qwes_ipc stream 0660 system inet
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    seclabel u:r:recovery:s0
+
+service udon.keymint /vendor/bin/hw/android.hardware.security.keymint-service-qti
+    disabled
+    user system
+    group system drmrpc
+    # Use recovery's Binder NDK client with the Android 16 service manager.
+    setenv LD_LIBRARY_PATH /system/lib64:/vendor/lib64:/vendor/lib64/hw
+    seclabel u:r:recovery:s0
+
+service udon.gatekeeper /vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
+    interface android.hardware.gatekeeper@1.0::IGatekeeper default
+    disabled
+    user system
+    group system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    seclabel u:r:recovery:s0

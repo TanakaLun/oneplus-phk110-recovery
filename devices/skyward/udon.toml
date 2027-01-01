@@ -1,0 +1,50 @@
+# Experimental PHK110 build, based on ColorOS PHK110_16.0.5.1201(CN01).
+# The stock recovery SHA-256 is
+# 2a58d75d77dd7e06f19cbe477925c34a60f6205a1e4e2c65ba3ff59e84f6c6c2.
+# This is a local port: no upstream release or online-update configuration.
+[device]
+codename = "udon"
+brand = "OnePlus"
+model = "OnePlus Ace 2 (PHK110)"
+ab = true
+soc = { hans = "第一代骁龙®8+移动平台", hant = "Snapdragon® 8+ Gen 1 行動平台", en = "Snapdragon® 8+ Gen 1 Mobile Platform" }
+os_version_prop = "ro.build.display.id"
+# Stock recovery libbinder's Parcel::writeInterfaceToken writes SYST.
+binder_header = "SYST"
+
+[display]
+# DTBO project 22803: Tianma NT37705, 1240 x 2772.
+width = 1240
+height = 2772
+# Recovery UI scale chosen for the native panel; this is not a claim
+# about the stock system's dynamically selected density.
+density = 480
+diagonal = 6.74
+
+[modules]
+sources = ["vendor_boot", "vendor_dlkm", "vendor"]
+# The enabled DTBO node is synaptics,tcm-spi-hbp. Stock first-stage
+# modules.load.recovery already loads this driver and its dependencies.
+# The stock /system/bin/touchDaemon service supplies host processing;
+# retain it instead of starting a second copy from /odm.
+load = ["synaptics_tcm2"]
+
+[firmware]
+partition = "modem"
+
+# Stock init already mounts persist at /mnt/vendor/persist.
+# Its recovery also already contains libcap and libsysutils for logd.
+
+# Match kernel-post-boot in vendor/etc/init/hw/init.qti.kernel.rc.
+[[service]]
+path = "/vendor/bin/sh"
+args = ["/vendor/bin/init.kernel.post_boot.sh"]
+libraries = ["/system/lib64", "/vendor/lib64"]
+oneshot = true
+user = "root"
+groups = ["root", "system", "wakelock", "graphics"]
+
+# Do not configure WLAN yet: this firmware's wpa_supplicant registers
+# HIDL 1.4, while the existing device configurations publish AIDL WLAN
+# services. Bring-up needs an on-device test and HIDL integration.
+# Do not advertise online system or recovery updates for this local port.
