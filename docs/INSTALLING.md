@@ -16,7 +16,7 @@
 验收使用用户本地提供的内核：
 
 ```text
-5.10.236-android12-9-Mortis-g694ce6ff5393
+5.10.236-android12-9-xxxx
 kernel bytes: 39786060
 kernel SHA-256: bca289b75623bbb2dfe026cd90ff4cf57d546919c8331164566090e049789a12
 ```
