@@ -2,9 +2,9 @@
 
 [English](docs/README.en.md) · [编译指南](docs/BUILDING.md) · [测试与安装](docs/INSTALLING.md) · [验收记录](docs/TESTING.md)
 
-OnePlus Ace 2 **PHK110（udon / project 22803）** 的非官方 Skyward 与 TWRP-Test/YARP Recovery 适配，维护者 [TanakaLun / Morizeth](https://github.com/TanakaLun)。两套适配已于 **2027-01-01** 在实机完成用户验收。
+OnePlus Ace 2 **PHK110（udon / project 22803）** 的非官方 Skyward 与 TWRP-Test/YARP Recovery 适配。两套适配已于 **2027-01-01** 在实机完成验收。
 
-本仓库提供设备配置、公开源码补丁、固定版本清单，以及从用户自备原厂固件提取依赖、编译和校验的脚本。**不发布厂商私有文件、内核、Recovery 镜像或包含这些内容的 Release 附件。** 构建时提取的文件仅保存在本地忽略目录内。
+本仓库提供设备配置、公开源码补丁、固定版本清单，以及从原厂固件提取依赖、编译和校验的脚本。**不发布厂商私有文件、内核、Recovery 镜像或包含这些内容的 Release 附件。** 构建时提取的文件仅保存在本地忽略目录内。
 
 ## 支持范围
 
@@ -15,9 +15,6 @@ OnePlus Ace 2 **PHK110（udon / project 22803）** 的非官方 Skyward 与 TWRP
 | Skyward | v0.7.0，`5a2e966b7be83ec82bda3d902cd0c0ef1ebc4f1e` |
 | YARP | TWRP-Test `twrp-16.0` / Android 16，完整项目版本由 manifest 固定 |
 | 分区镜像 | 100 MiB，Android boot header v4，不含内核 |
-| 验收内核 | 用户本地提供的 Mortis `5.10.236-android12-9-Mortis-g694ce6ff5393` |
-
-OnePlus 11R 的其他型号、其他固件和原厂内核组合**尚未独立验证**。同为 udon 不等于兼容。不得通过跳过哈希检查将本仓库当作通用移植包。
 
 ## 如何开始
 
