@@ -2,9 +2,9 @@
 
 [中文首页](../README.md)
 
-Source-only build integration for **Skyward v0.7.0** and **TWRP-Test/YARP (Android 16)** on the OnePlus Ace 2 **PHK110 / udon / project 22803**. Both ports were accepted by the device owner on **2027-01-01**.
+Source-only build integration for **Skyward v0.7.0** and **TWRP-Test/YARP (Android 16)** on the OnePlus Ace 2 **PHK110 / udon / project 22803**. 
 
-The tested firmware is **PHK110_16.0.5.1201(CN01)**, security patch **2026-08-01**. Other OnePlus 11R models, firmware versions, and stock-kernel combinations have not been independently validated. Testing used a locally supplied compatible Mortis kernel; see [installation notes](INSTALLING.md) for its version and fingerprint.
+The tested firmware is **PHK110_16.0.5.1201(CN01)**, security patch **2026-08-01**. Other OnePlus 11R models, firmware versions, and stock-kernel combinations have not been independently validated; see [installation notes](INSTALLING.md) for its version and fingerprint.
 
 This repository contains public-source patches, device configuration, pinned source revisions, extraction/build tools, and documentation. **It distributes no OEM binaries, firmware, kernel images, recovery images, or binary release assets.** Users must supply their own exact local firmware. Image sizes and SHA-256 values are locked in [`sources.lock.json`](../sources.lock.json).
 
